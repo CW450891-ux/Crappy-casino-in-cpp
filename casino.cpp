@@ -15,7 +15,28 @@ Assumptions:
 #include <cstdlib>
 #include <string>
 
+void printBoard() {
+    const std::string R = "\033[97;41m"; // makes the characters red
+    const std::string B = "\033[97;40m"; // makes the characters white
+    const std::string G = "\033[32m";    // makes the characters green
+
+    std::cout << "\n┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬─────┐\n";
+    std::cout <<   "│   │"<<R<<" 3 "<<B<<"│ 6 │"<<R<<" 9 "<<B<<"│"<<R<<"12 "<<B<<"│15 │"<<R<<"18 "<<B<<"│"<<R<<"21 "<<B<<"│24 │"<<R<<"27 "<<B<<"│"<<R<<"30 "<<B<<"│33 │"<<R<<"36 "<<B<<"│ 2:1 │\n";
+    std::cout <<   "│   ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼─────┤\n";
+    std::cout <<   "│ "<<G<<"0 "<<B<<"│ 2 │"<<R<<" 5 "<<B<<"│ 8 │11 │"<<R<<"14 "<<B<<"│17 │20 │"<<R<<"23 "<<B<<"│26 │29 │"<<R<<"32 "<<B<<"│35 │ 2:1 │\n";
+    std::cout <<   "│   ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼─────┤\n";
+    std::cout <<   "│   │"<<R<<" 1 "<<B<<"│ 4 │"<<R<<" 7 "<<B<<"│10 │13 │"<<R<<"16 "<<B<<"│"<<R<<"19 "<<B<<"│22 │"<<R<<"25 "<<B<<"│28 │31 │"<<R<<"34 "<<B<<"│ 2:1 │\n";
+    std::cout <<   "└───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴─────┘\n";
+    std::cout <<   "        ┌─────────────┬─────────────┬─────────────┐\n";
+    std::cout <<   "        │   1st 12    │   2nd 12    │   3rd 12    │\n";
+    std::cout <<   "        ├──────┬──────┼─────┬───────┼─────┬───────┤\n";
+    std::cout <<   "        │ 1-18 │ EVEN │"<<R<<" RED "<<B<<"│ BLACK │ ODD │ 19-36 │\n";
+    std::cout <<   "        └──────┴──────┴─────┴───────┴─────┴───────┘\n";
+    std::cout <<   "===========================================================\n";
+}
+
 int main() {
+    srand (time(NULL));
     // magic color changing code
     HANDLE  hConsole;
     hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -144,8 +165,6 @@ int main() {
 
                         // makes exit stament work and kind of error checking
                         if (!(betAmt > chips || betAmt <= -1)) {
-                            srand (time(NULL));
-
                             dealerCounter = 1;
 
                             for (int i = 0; i < 2; i++) {
@@ -185,123 +204,123 @@ int main() {
                                 dealerCounter++;
                             }
 
-                                // players cards
-                                std::cout << "\nPlayer hand\n";
-                                for (int i = 0; i < 2; i++) {
+                            // players cards
+                            std::cout << "\nPlayer hand\n";
+                            for (int i = 0; i < 2; i++) {
 
-                                    int cardChosen = rand() % 4;   // the card chosen by the random number generate
-                                    int cardChosen2 = rand() % 13;   // the card chosen by the random number generate
+                                int cardChosen = rand() % 4;   // the card chosen by the random number generate
+                                int cardChosen2 = rand() % 13;   // the card chosen by the random number generate
 
-                                    std::cout << "\033[37m" << CARD_DECK[cardChosen][cardChosen2];
-                                    std::cout << "\n";
-
-                                    // adds to the final card Values
-                                    if (cardChosen2 == 0) {
-                                        if (playerValue + 11 <= 21) {
-                                            playerValue += 11;
-                                            playerAces++;
-                                        } else {
-                                            playerValue += 1;
-                                        }
-                                    } else if (cardChosen2 < 10) {
-                                        playerValue += cardChosen2 + 1;
-                                    } else {
-                                        playerValue += 10;
-                                    }
-
-                                    // ace checking
-                                    while (playerValue > 11 && playerAces > 0) {
-                                        playerValue -= 10;
-                                        playerAces--;
-                                    }
-
-                                    SetConsoleTextAttribute(hConsole, 4);
-                                }
-
-                                playerLine = 22;
-                                if (playerValue <= 21) {
-                                    do {
-                                        // hit/stand logic
-                                        std::cout << "Do you want to hit or stand(h, s): ";
-                                        std::cin >> hitStand;
-                                        hitStand = tolower(hitStand);
-                                        if (hitStand == 'h') {
-                                            int cardChosen = rand() % 4;   // the card chosen by the random number generate
-                                            int cardChosen2 = rand() % 13;   // the card chosen by the random number generate
-
-                                            std::cout << "\33[A\33[2K\r";
-                                            std::cout << "\033[37m" << CARD_DECK[cardChosen][cardChosen2];
-                                            std::cout << "\n";
-
-                                             // adds to the final card Values
-                                            if (cardChosen2 == 0) {
-                                                if (playerValue + 11 <= 21) {
-                                                    playerValue += 11;
-                                                    playerAces++;
-                                                } else {
-                                                    playerValue += 1;
-                                                }
-                                            } else if (cardChosen2 < 10) {
-                                                playerValue += cardChosen2 + 1;
-                                            } else {
-                                                playerValue += 10;
-                                            }
-
-                                            // ace checking
-                                            while (playerValue > 11 && playerAces > 0) {
-                                                playerValue -= 10;
-                                                playerAces--;
-                                            }
-
-                                            playerLine += 3;
-                                            SetConsoleTextAttribute(hConsole, 4);
-                                        } else {
-                                            std::cout << "\33[A\33[2K\r";
-                                        }
-                                    } while (hitStand != 's' && playerValue <= 21);
-                                }
-                                dealerLine = 14;
-
-                                while (dealerValue < 17){ 
-                                    int cardChosen    =  rand() % 4;  // the card chosen by the random number generate
-                                    int cardChosen2   = rand() % 13;  // the card chosen by the random number generate
-
-
-                                    std::cout << "\033[" << dealerLine<< ";1H";
-                                    std::cout << "\033[3L";
-                                    std::cout << "\033[" << dealerLine<< ";1H";
-                                    std::cout << "\033[37m" << CARD_DECK[cardChosen][cardChosen2];
-                                    std::cout << "\n";
-
-                                    dealerLine += 3;
-
-                                    // adds to the final card Values
-                                    if (cardChosen2 == 0) {
-                                        if (dealerValue + 11 <= 21) {
-                                            dealerValue += 11;
-                                            dealerAces++;
-                                        } else {
-                                            dealerValue += 1;
-                                        }
-                                    } else if (cardChosen2 < 10) {
-                                        dealerValue += cardChosen2 + 1;
-                                    } else {
-                                        dealerValue += 10;
-                                    }
-
-                                    // ace checking
-                                    while (dealerValue > 11 && dealerAces > 0) {
-                                        dealerValue -= 10;
-                                        dealerAces--;
-                                    }
-
-                                    SetConsoleTextAttribute(hConsole, 4);
-                                }
-                            
-                                // returns the cursr back to correct position
-                                playerLine += (dealerLine - 14);
-                                std::cout << "\033[" << playerLine << ";1H";
+                                std::cout << "\033[37m" << CARD_DECK[cardChosen][cardChosen2];
                                 std::cout << "\n";
+
+                                // adds to the final card Values
+                                if (cardChosen2 == 0) {
+                                    if (playerValue + 11 <= 21) {
+                                        playerValue += 11;
+                                        playerAces++;
+                                    } else {
+                                        playerValue += 1;
+                                    }
+                                } else if (cardChosen2 < 10) {
+                                    playerValue += cardChosen2 + 1;
+                                } else {
+                                    playerValue += 10;
+                                }
+
+                                // ace checking
+                                while (playerValue > 11 && playerAces > 0) {
+                                    playerValue -= 10;
+                                    playerAces--;
+                                }
+
+                                SetConsoleTextAttribute(hConsole, 4);
+                            }
+
+                            playerLine = 22;
+                            if (playerValue <= 21) {
+                                do {
+                                    // hit/stand logic
+                                    std::cout << "Do you want to hit or stand(h, s): ";
+                                    std::cin >> hitStand;
+                                    hitStand = tolower(hitStand);
+                                    if (hitStand == 'h') {
+                                        int cardChosen = rand() % 4;   // the card chosen by the random number generate
+                                        int cardChosen2 = rand() % 13;   // the card chosen by the random number generate
+
+                                        std::cout << "\33[A\33[2K\r";
+                                        std::cout << "\033[37m" << CARD_DECK[cardChosen][cardChosen2];
+                                        std::cout << "\n";
+
+                                        // adds to the final card Values
+                                        if (cardChosen2 == 0) {
+                                            if (playerValue + 11 <= 21) {
+                                                playerValue += 11;
+                                                playerAces++;
+                                            } else {
+                                                playerValue += 1;
+                                            }
+                                        } else if (cardChosen2 < 10) {
+                                            playerValue += cardChosen2 + 1;
+                                        } else {
+                                            playerValue += 10;
+                                        }
+
+                                        // ace checking
+                                        while (playerValue > 11 && playerAces > 0) {
+                                            playerValue -= 10;
+                                            playerAces--;
+                                        }
+
+                                        playerLine += 3;
+                                        SetConsoleTextAttribute(hConsole, 4);
+                                    } else {
+                                        std::cout << "\33[A\33[2K\r";
+                                    }
+                                } while (hitStand != 's' && playerValue <= 21);
+                            }
+                            dealerLine = 14;
+
+                            while (dealerValue < 17) {
+                                int cardChosen    =  rand() % 4;  // the card chosen by the random number generate
+                                int cardChosen2   = rand() % 13;  // the card chosen by the random number generate
+
+
+                                std::cout << "\033[" << dealerLine<< ";1H";
+                                std::cout << "\033[3L";
+                                std::cout << "\033[" << dealerLine<< ";1H";
+                                std::cout << "\033[37m" << CARD_DECK[cardChosen][cardChosen2];
+                                std::cout << "\n";
+
+                                dealerLine += 3;
+
+                                // adds to the final card Values
+                                if (cardChosen2 == 0) {
+                                    if (dealerValue + 11 <= 21) {
+                                        dealerValue += 11;
+                                        dealerAces++;
+                                    } else {
+                                        dealerValue += 1;
+                                    }
+                                } else if (cardChosen2 < 10) {
+                                    dealerValue += cardChosen2 + 1;
+                                } else {
+                                    dealerValue += 10;
+                                }
+
+                                // ace checking
+                                while (dealerValue > 11 && dealerAces > 0) {
+                                    dealerValue -= 10;
+                                    dealerAces--;
+                                }
+
+                                SetConsoleTextAttribute(hConsole, 4);
+                            }
+
+                            // returns the cursr back to correct position
+                            playerLine += (dealerLine - 14);
+                            std::cout << "\033[" << playerLine << ";1H";
+                            std::cout << "\n";
 
                             // winnings and losses calculations
                             if (dealerValue > 21) {
@@ -342,7 +361,25 @@ int main() {
             int rouletteChoice = 0; // the choice for roulette
 
             do {
+                /* Outside Bets
+
+                    1. Dozen Bet – Pays 2 to 1
+                    2. Odd or Even – Pays 1 to 1
+                    3. Red or Black – Pays 1 to 1
+                    4. High or Low – Pays 1 to 1
+                    5. Column Bet on 12 Numbers – Pays 2 to 1
+
+                    Inside Bets
+
+                    6. Top Line Bet on 5 Numbers (0, 00, 1, 2, 3) – Pays 6 to 1
+                    7. Six Line Bet on Six Numbers – Pays 5 to 1
+                    8. Corner Bet on Four Numbers – Pays 8 to 1
+                    9. Street Bet on Three Numbers – Pays 11 to 1
+                    10. Split Bet on Two Numbers – Pays 17 to 1
+                    11. Straight Bet on One Number – Pays 35 to 1*/
                 system("cls");
+                int betChoice = 0; // the users input for how they want to bet
+                int chosenNumber  =  0; // the number for the roulette wheel
 
                 SetConsoleTextAttribute(hConsole, 15);
                 std::cout << "====================================================\n";
@@ -381,17 +418,97 @@ int main() {
                             std::cin >> betAmt;
                         }
 
+                        if (!(betAmt > chips || betAmt < -1)) {
+                        system("cls, pause");
+                        // art is made from ai with my own modifications like color and most formating
+                        // the board for placing your bets
+                        SetConsoleTextAttribute(hConsole, 15);
+                        printBoard();
+                        SetConsoleTextAttribute(hConsole, 4);
+                        std::cout <<   "1) Dozen Bet\n";
+                        std::cout <<   "2) Odd or Even\n";
+                        std::cout <<   "3) Red or Black\n";
+                        std::cout <<   "4) High or Low \n";
+                        std::cout <<   "5) Column Bet on 12 Numbers\n";
+                        std::cout <<   "6) Top Line Bet on 5 Numbers (0, 00, 1, 2, 3)\n";
+                        std::cout <<   "7) Six Line Bet on Six Numbers\n"; 
+                        std::cout <<   "8) Corner Bet on Four Numbers\n";
+                        std::cout <<   "9) Street Bet on Three Numbers\n";
+                        std::cout <<   "10) Split Bet on Two Numbers\n";
+                        std::cout <<   "11) Straight Bet on One Number\n";
+                        SetConsoleTextAttribute(hConsole, 15);
+                        std::cout <<   "===========================================================\n";
+                        SetConsoleTextAttribute(hConsole, 4);
+                        std::cout <<   "How Do You Want to Bet: ";
+                        std::cin >> betChoice;
+
+                        // random logic
+                        chosenNumber = rand() % 38;  // the card chosen by the random number generate
+                        
+                        if (betChoice == 2) {
+                            int oddEven = 0; // what twelve number they choose
+
+                            system("cls");
+                            SetConsoleTextAttribute(hConsole, 15);
+                            printBoard();
+                            SetConsoleTextAttribute(hConsole, 4);
+                            std::cout <<   "1) Odd\n";
+                            std::cout <<   "2) Even\n";
+                            SetConsoleTextAttribute(hConsole, 15);
+                            std::cout <<   "===========================================================\n";
+                            SetConsoleTextAttribute(hConsole, 4);
+                            std::cout << "Do You Bet Odd Or Even?: ";
+                            std::cin >> oddEven;
+
+                            if (oddEven == 1 && chosenNumber % 2 == 1) {
+                                std::cout << "YOU WIN $" << betAmt;
+                                chips += betAmt;
+                            } else if (oddEven == 2 && chosenNumber % 2 == 0) {
+                                std::cout << "YOU WIN $" << betAmt;
+                                chips += betAmt;
+                            } else {
+                                std::cout << "YOU SUCK GO GET MORE MONEY! YOU LOST $" << betAmt;
+                                chips -= betAmt;
+                            }
+                            system("pause");
+                        }
+
+                        if (betChoice == 1) {
+                            int twelveChoice = 0; // what twelve number they choose
+
+                            system("cls");
+                            SetConsoleTextAttribute(hConsole, 15);
+                            printBoard();
+                            SetConsoleTextAttribute(hConsole, 4);
+                            std::cout <<   "1) 1st Twelve\n";
+                            std::cout <<   "2) 2nd Twelve\n";
+                            std::cout <<   "3) 3rd Twelve\n";
+                            SetConsoleTextAttribute(hConsole, 15);
+                            std::cout <<   "===========================================================\n";
+                            SetConsoleTextAttribute(hConsole, 4);
+                            std::cout << "Which Twelve Do You Choose: ";
+                            std::cin >> twelveChoice;
+
+                            if (twelveChoice == 1 && chosenNumber <= 12) {
+                                std::cout << "YOU WIN $" << betAmt * 2;
+                                chips += betAmt * 2;
+                            } else if (twelveChoice == 2 && chosenNumber <= 24 && chosenNumber > 12) {
+                                std::cout << "YOU WIN $" << betAmt * 2;
+                                chips += betAmt * 2;
+                            } else if (twelveChoice == 2 && chosenNumber <= 36 && chosenNumber > 24) {
+                                std::cout << "YOU WIN $" << betAmt * 2;
+                                chips += betAmt * 2;
+                            } else {
+                                std::cout << "YOU SUCK GO GET MORE MONEY! YOU LOST $" << betAmt;
+                                chips -= betAmt;
+                            }
+                            system("pause");
+                        }
+                        }
                     } while (betAmt != -1);
                 }
-
-
             } while (rouletteChoice != 2);
         }
-
-
     } while (choice != 3);
     return 0;
 }
-/*================ SCREEN DUMP ================
-
-===============================================*/
