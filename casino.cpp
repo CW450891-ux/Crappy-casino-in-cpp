@@ -21,11 +21,11 @@ void printBoard() {
     const std::string G = "\033[32m";    // makes the characters green
 
     std::cout << "\n┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬─────┐\n";
-    std::cout <<   "│   │"<<R<<" 3 "<<B<<"│ 6 │"<<R<<" 9 "<<B<<"│"<<R<<"12 "<<B<<"│15 │"<<R<<"18 "<<B<<"│"<<R<<"21 "<<B<<"│24 │"<<R<<"27 "<<B<<"│"<<R<<"30 "<<B<<"│33 │"<<R<<"36 "<<B<<"│ 2:1 │\n";
+    std::cout <<   "│"<<G<<" 00"<<B<<"│"<<R<<" 3 "<<B<<"│ 6 │"<<R<<" 9 "<<B<<"│"<<R<<"12 "<<B<<"│15 │"<<R<<"18 "<<B<<"│"<<R<<"21 "<<B<<"│24 │"<<R<<"27 "<<B<<"│"<<R<<"30 "<<B<<"│33 │"<<R<<"36 "<<B<<"│ 2:1 │\n";
     std::cout <<   "│   ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼─────┤\n";
-    std::cout <<   "│ "<<G<<"0 "<<B<<"│ 2 │"<<R<<" 5 "<<B<<"│ 8 │11 │"<<R<<"14 "<<B<<"│17 │20 │"<<R<<"23 "<<B<<"│26 │29 │"<<R<<"32 "<<B<<"│35 │ 2:1 │\n";
+    std::cout <<   "│   │ 2 │"<<R<<" 5 "<<B<<"│ 8 │11 │"<<R<<"14 "<<B<<"│17 │20 │"<<R<<"23 "<<B<<"│26 │29 │"<<R<<"32 "<<B<<"│35 │ 2:1 │\n";
     std::cout <<   "│   ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼─────┤\n";
-    std::cout <<   "│   │"<<R<<" 1 "<<B<<"│ 4 │"<<R<<" 7 "<<B<<"│10 │13 │"<<R<<"16 "<<B<<"│"<<R<<"19 "<<B<<"│22 │"<<R<<"25 "<<B<<"│28 │31 │"<<R<<"34 "<<B<<"│ 2:1 │\n";
+    std::cout <<   "│ "<<G<<"0 "<<B<<"│"<<R<<" 1 "<<B<<"│ 4 │"<<R<<" 7 "<<B<<"│10 │13 │"<<R<<"16 "<<B<<"│"<<R<<"19 "<<B<<"│22 │"<<R<<"25 "<<B<<"│28 │31 │"<<R<<"34 "<<B<<"│ 2:1 │\n";
     std::cout <<   "└───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴─────┘\n";
     std::cout <<   "        ┌─────────────┬─────────────┬─────────────┐\n";
     std::cout <<   "        │   1st 12    │   2nd 12    │   3rd 12    │\n";
@@ -84,7 +84,8 @@ int main() {
     };
 
     //variables
-    int choice = 0; // the menu choice that the user inputs
+    int choice  = 0; // the menu choice that the user inputs
+    int chips = 2000; // the amount of chips you have
 
     do {
 
@@ -108,7 +109,6 @@ int main() {
         std::cin >> choice;
 
         if (choice == 1) {
-            int chips           = 100; // the amount of chips you have
             int betAmt          = 0;   // the bet amount
             int blackjackChoice = 0;   // the blackjack menu choice
             int dealerValue     = 0;   // the total value of cards from the dealer
@@ -195,7 +195,7 @@ int main() {
                                 }
 
                                 // ace checking
-                                while (dealerValue > 11 && dealerAces > 0) {
+                                while (dealerValue > 21 && dealerAces > 0) {
                                     dealerValue -= 10;
                                     dealerAces--;
                                 }
@@ -229,7 +229,7 @@ int main() {
                                 }
 
                                 // ace checking
-                                while (playerValue > 11 && playerAces > 0) {
+                                while (playerValue > 21 && playerAces > 0) {
                                     playerValue -= 10;
                                     playerAces--;
                                 }
@@ -267,7 +267,7 @@ int main() {
                                         }
 
                                         // ace checking
-                                        while (playerValue > 11 && playerAces > 0) {
+                                        while (playerValue > 21 && playerAces > 0) {
                                             playerValue -= 10;
                                             playerAces--;
                                         }
@@ -309,7 +309,7 @@ int main() {
                                 }
 
                                 // ace checking
-                                while (dealerValue > 11 && dealerAces > 0) {
+                                while (dealerValue > 21 && dealerAces > 0) {
                                     dealerValue -= 10;
                                     dealerAces--;
                                 }
@@ -356,7 +356,6 @@ int main() {
         }
 
         if (choice == 2) {
-            int chips        = 100; // the amount of chips you have
             int betAmt         = 0; // the bet amount
             int rouletteChoice = 0; // the choice for roulette
 
@@ -418,92 +417,354 @@ int main() {
                             std::cin >> betAmt;
                         }
 
-                        if (!(betAmt > chips || betAmt < -1)) {
-                        system("cls, pause");
-                        // art is made from ai with my own modifications like color and most formating
-                        // the board for placing your bets
-                        SetConsoleTextAttribute(hConsole, 15);
-                        printBoard();
-                        SetConsoleTextAttribute(hConsole, 4);
-                        std::cout <<   "1) Dozen Bet\n";
-                        std::cout <<   "2) Odd or Even\n";
-                        std::cout <<   "3) Red or Black\n";
-                        std::cout <<   "4) High or Low \n";
-                        std::cout <<   "5) Column Bet on 12 Numbers\n";
-                        std::cout <<   "6) Top Line Bet on 5 Numbers (0, 00, 1, 2, 3)\n";
-                        std::cout <<   "7) Six Line Bet on Six Numbers\n"; 
-                        std::cout <<   "8) Corner Bet on Four Numbers\n";
-                        std::cout <<   "9) Street Bet on Three Numbers\n";
-                        std::cout <<   "10) Split Bet on Two Numbers\n";
-                        std::cout <<   "11) Straight Bet on One Number\n";
-                        SetConsoleTextAttribute(hConsole, 15);
-                        std::cout <<   "===========================================================\n";
-                        SetConsoleTextAttribute(hConsole, 4);
-                        std::cout <<   "How Do You Want to Bet: ";
-                        std::cin >> betChoice;
-
-                        // random logic
-                        chosenNumber = rand() % 38;  // the card chosen by the random number generate
-                        
-                        if (betChoice == 2) {
-                            int oddEven = 0; // what twelve number they choose
-
-                            system("cls");
+                        if (!(betAmt > chips || betAmt < 0)) {
+                            system("cls, pause");
+                            // art is made from ai with my own modifications like color and most formating
+                            // the board for placing your bets
                             SetConsoleTextAttribute(hConsole, 15);
                             printBoard();
                             SetConsoleTextAttribute(hConsole, 4);
-                            std::cout <<   "1) Odd\n";
-                            std::cout <<   "2) Even\n";
+                            std::cout <<   "1) Dozen Bet\n";
+                            std::cout <<   "2) Odd or Even\n";
+                            std::cout <<   "3) Red or Black\n";
+                            std::cout <<   "4) High or Low \n";
+                            std::cout <<   "5) Column Bet on 12 Numbers\n";
+                            std::cout <<   "6) Top Line Bet on 5 Numbers (0, 00, 1, 2, 3)\n";
+                            std::cout <<   "7) Six Line Bet on Six Numbers\n";
+                            std::cout <<   "8) Corner Bet on Four Numbers\n";
+                            std::cout <<   "9) Street Bet on Three Numbers\n";
+                            std::cout <<   "10) Split Bet on Two Numbers\n";
+                            std::cout <<   "11) Straight Bet on One Number\n";
                             SetConsoleTextAttribute(hConsole, 15);
                             std::cout <<   "===========================================================\n";
                             SetConsoleTextAttribute(hConsole, 4);
-                            std::cout << "Do You Bet Odd Or Even?: ";
-                            std::cin >> oddEven;
+                            std::cout <<   "How Do You Want to Bet: ";
+                            std::cin >> betChoice;
 
-                            if (oddEven == 1 && chosenNumber % 2 == 1) {
-                                std::cout << "YOU WIN $" << betAmt;
-                                chips += betAmt;
-                            } else if (oddEven == 2 && chosenNumber % 2 == 0) {
-                                std::cout << "YOU WIN $" << betAmt;
-                                chips += betAmt;
-                            } else {
-                                std::cout << "YOU SUCK GO GET MORE MONEY! YOU LOST $" << betAmt;
-                                chips -= betAmt;
+                            // random logic
+                            chosenNumber = rand() % 38;  // the card chosen by the random number generate
+
+                            // the dozen betting logic
+                            if (betChoice == 1) {
+                                int twelveChoice = 0; // what twelve number they choose
+
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "1) 1st Twelve\n";
+                                std::cout << "2) 2nd Twelve\n";
+                                std::cout << "3) 3rd Twelve\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Which Twelve Do You Choose: ";
+                                std::cin >> twelveChoice;
+
+                                while (twelveChoice < 1 || twelveChoice > 3) {
+                                    std::cout << "Invalid input please re-enter: ";
+                                    std::cin >> twelveChoice;
+                                }
+
+                                if (twelveChoice == 1 && chosenNumber <= 12) {
+                                    std::cout << "YOU WIN $" << betAmt * 2;
+                                    chips += betAmt * 2;
+                                } else if (twelveChoice == 2 && chosenNumber <= 24 && chosenNumber > 12) {
+                                    std::cout << "YOU WIN $" << betAmt * 2;
+                                    chips += betAmt * 2;
+                                } else if (twelveChoice == 3 && chosenNumber <= 36 && chosenNumber > 24) {
+                                    std::cout << "YOU WIN $" << betAmt * 2;
+                                    chips += betAmt * 2;
+                                } else {
+                                    std::cout << "YOU SUCK GO GET MORE MONEY! YOU LOST $" << betAmt;
+                                    chips -= betAmt;
+                                }
+                                system("pause");
                             }
-                            system("pause");
-                        }
 
-                        if (betChoice == 1) {
-                            int twelveChoice = 0; // what twelve number they choose
+                            // odd or even betting logic
+                            if (betChoice == 2) {
+                                int oddEven = 0; // what twelve number they choose
 
-                            system("cls");
-                            SetConsoleTextAttribute(hConsole, 15);
-                            printBoard();
-                            SetConsoleTextAttribute(hConsole, 4);
-                            std::cout <<   "1) 1st Twelve\n";
-                            std::cout <<   "2) 2nd Twelve\n";
-                            std::cout <<   "3) 3rd Twelve\n";
-                            SetConsoleTextAttribute(hConsole, 15);
-                            std::cout <<   "===========================================================\n";
-                            SetConsoleTextAttribute(hConsole, 4);
-                            std::cout << "Which Twelve Do You Choose: ";
-                            std::cin >> twelveChoice;
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "1) Odd\n";
+                                std::cout << "2) Even\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Do You Bet Odd Or Even?: ";
+                                std::cin >> oddEven;
 
-                            if (twelveChoice == 1 && chosenNumber <= 12) {
-                                std::cout << "YOU WIN $" << betAmt * 2;
-                                chips += betAmt * 2;
-                            } else if (twelveChoice == 2 && chosenNumber <= 24 && chosenNumber > 12) {
-                                std::cout << "YOU WIN $" << betAmt * 2;
-                                chips += betAmt * 2;
-                            } else if (twelveChoice == 2 && chosenNumber <= 36 && chosenNumber > 24) {
-                                std::cout << "YOU WIN $" << betAmt * 2;
-                                chips += betAmt * 2;
-                            } else {
-                                std::cout << "YOU SUCK GO GET MORE MONEY! YOU LOST $" << betAmt;
-                                chips -= betAmt;
+                                while (oddEven < 1 || oddEven > 2) {
+                                    std::cout << "Invalid input please re-enter: ";
+                                    std::cin >> oddEven;
+                                }
+
+                                if (oddEven == 1 && chosenNumber % 2 == 1) {
+                                    std::cout << "YOU WIN $" << betAmt;
+                                    chips += betAmt;
+                                } else if (oddEven == 2 && chosenNumber % 2 == 0) {
+                                    std::cout << "YOU WIN $" << betAmt;
+                                    chips += betAmt;
+                                } else {
+                                    std::cout << "YOU SUCK GO GET MORE MONEY! YOU LOST $" << betAmt;
+                                    chips -= betAmt;
+                                }
+                                system("pause");
                             }
-                            system("pause");
-                        }
+
+                            // the color betting logic
+                            if (betChoice == 3) {
+                                int color = 0;
+
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "1) Black\n";
+                                std::cout << "2) Red\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Do You Bet Black or Red?: ";
+                                std::cin >> color;
+
+                                while (color < 1 || color > 2) {
+                                    std::cout << "Invalid input please re-enter: ";
+                                    std::cin >> color;
+                                }
+
+                                if (color == 1) {
+                                    switch(chosenNumber) {
+                                    case 2:
+                                    case 4:
+                                    case 6:
+                                    case 8:
+                                    case 10:
+                                    case 11:
+                                    case 13:
+                                    case 15:
+                                    case 17:
+                                    case 20:
+                                    case 22:
+                                    case 24:
+                                    case 26:
+                                    case 28:
+                                    case 29:
+                                    case 31:
+                                    case 33:
+                                    case 35:
+                                        std::cout << "YOU WIN $" << betAmt;
+                                        chips += betAmt;
+                                        system("pause");
+                                        break;
+                                    default:
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                        break;
+                                    }
+                                } else {
+                                    switch(chosenNumber) {
+                                    case 1:
+                                    case 3:
+                                    case 5:
+                                    case 7:
+                                    case 9:
+                                    case 12:
+                                    case 14:
+                                    case 16:
+                                    case 18:
+                                    case 19:
+                                    case 21:
+                                    case 23:
+                                    case 25:
+                                    case 27:
+                                    case 30:
+                                    case 32:
+                                    case 34:
+                                    case 36:
+                                        std::cout << "YOU WIN $" << betAmt;
+                                        chips += betAmt;
+                                        system("pause");
+                                        break;
+                                    default:
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                        break;
+                                    }
+                                }
+                            }
+
+                            // high or low betting logic
+                            if (betChoice == 4) {
+                                int highLow = 0;
+
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "1) High (Over 18)\n";
+                                std::cout << "2) Low (Under 18)\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Do You Bet High or Low?: ";
+                                std::cin >> highLow;
+
+                                while (highLow < 1 || highLow > 2) {
+                                    std::cout << "Invalid input please re-enter: ";
+                                    std::cin >> highLow;
+                                }
+
+                                if (highLow == 1) {
+                                    if (chosenNumber > 18) {
+                                        std::cout << "YOU WIN $" << betAmt;
+                                        chips += betAmt;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                    }
+                                } else {
+                                    if (chosenNumber <= 18) {
+                                        std::cout << "YOU WIN $" << betAmt;
+                                        chips += betAmt;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                    }
+                                }
+                            }
+
+                            // column betting logic
+                            if (betChoice == 5) {
+                                int column = 0;
+
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "1) Highest Column (3-36)\n";
+                                std::cout << "2) Middle Column (2-35)\n";
+                                std::cout << "3) Lowest Column (1-34)\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Which Column Will You Bet On?: ";
+                                std::cin >> column;
+
+                                while (column < 1 || column > 3) {
+                                    std::cout << "Invalid input please re-enter: ";
+                                    std::cin >> column;
+                                }
+
+                                if (column == 1) {
+                                    switch (chosenNumber) {
+                                    case 3:
+                                    case 6:
+                                    case 9:
+                                    case 12:
+                                    case 15:
+                                    case 18:
+                                    case 21:
+                                    case 24:
+                                    case 27:
+                                    case 30:
+                                    case 33:
+                                    case 36:
+                                        std::cout << "YOU WON $" << betAmt * 2;
+                                        chips += betAmt * 2;
+                                        system("pause");
+                                        break;
+                                    default:
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                        break;
+                                    }
+                                } else if (column == 2) {
+                                    switch (chosenNumber) {
+                                    case 2:
+                                    case 5:
+                                    case 8:
+                                    case 11:
+                                    case 14:
+                                    case 17:
+                                    case 20:
+                                    case 23:
+                                    case 26:
+                                    case 29:
+                                    case 32:
+                                    case 35:
+                                        std::cout << "YOU WON $" << betAmt * 2;
+                                        chips += betAmt * 2;
+                                        system("pause");
+                                        break;
+                                    default:
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                        break;
+                                    }
+                                } else if (column == 3) {
+                                    switch (chosenNumber) {
+                                    case 1:
+                                    case 4:
+                                    case 7:
+                                    case 10:
+                                    case 13:
+                                    case 16:
+                                    case 19:
+                                    case 22:
+                                    case 25:
+                                    case 28:
+                                    case 31:
+                                    case 34:
+                                        std::cout << "YOU WON $" << betAmt * 2;
+                                        chips += betAmt * 2;
+                                        break;
+                                        system("pause");
+                                    default:
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips -= betAmt;
+                                        system("pause");
+                                        break;
+                                    }
+                                }
+                            }
+
+                            if (betChoice == 6) {
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "This bet Covers 0, 00, 1, 2, 3\n";
+
+                                switch (chosenNumber) {
+                                case 0:
+                                case 37: // This covers as 00
+                                case 1:
+                                case 2:
+                                case 3:
+                                    std::cout << "YOU WON $" << betAmt * 6;
+                                    chips += betAmt * 6;
+                                    system("pause");
+                                    break;
+                                default:
+                                    std::cout << "YOU LOST $" << betAmt;
+                                    chips -= betAmt;
+                                    system("pause");
+                                    break;
+                                }
+                            }
                         }
                     } while (betAmt != -1);
                 }
