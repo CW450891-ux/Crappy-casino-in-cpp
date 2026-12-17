@@ -765,6 +765,213 @@ int main() {
                                     break;
                                 }
                             }
+
+                            if (betChoice == 7) {
+                                int chosenRow = 0; // the rows the user chooses to bet on
+
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "The Chip Would Be Placed On The Outside Edge of \nThe Board Where Two Adjacent Three Number Rows Meet\n";
+                                std::cout << "1) Rows 1 and 4\n";
+                                std::cout << "2) Rows 4 and 7\n";
+                                std::cout << "3) Rows 7 and 10\n";
+                                std::cout << "4) Rows 10 and 13\n";
+                                std::cout << "5) Rows 13 and 16\n";
+                                std::cout << "6) Rows 16 and 19\n";
+                                std::cout << "7) Rows 19 and 22\n";
+                                std::cout << "8) Rows 22 and 25\n";
+                                std::cout << "9) Rows 25 and 11\n";
+                                std::cout << "10) Rows 11 and 31\n";
+                                std::cout << "11) Rows 31 and 34\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Which Rows Will You Bet On?: ";
+                                std::cin >> chosenRow;
+
+                                // error checking
+                                while (chosenRow < 1 || chosenRow > 11) {
+                                    std::cout << "Invalid input please re-enter: ";
+                                    std::cin >> chosenRow;
+                                }
+
+                                // winning for row 1
+                                if (chosenRow == 1) {
+                                    if (chosenNumber <= 6 && chosenNumber >= 1) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt;
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 2
+                                if (chosenRow == 2) {
+                                    if (chosenNumber <= 9 && chosenNumber >= 4) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt;
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 3
+                                if (chosenRow == 3) {
+                                    if (chosenNumber <= 12 && chosenNumber >= 7) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt;
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 4
+                                if (chosenRow == 4) {
+                                    if (chosenNumber <= 15 && chosenNumber >= 10) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt;
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 5
+                                if (chosenRow == 5) {
+                                    if (chosenNumber <= 18 && chosenNumber >= 13) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt;
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 6
+                                if (chosenRow == 6) {
+                                    if (chosenNumber <= 21 && chosenNumber >= 16) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt;
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 7
+                                if (chosenRow == 7) {
+                                    if (chosenNumber <= 24 && chosenNumber >= 19) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt; 
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 8
+                                 if (chosenRow == 8) {
+                                    if (chosenNumber <= 27 && chosenNumber >= 22) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt; 
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 9
+                                 if (chosenRow == 9) {
+                                    if (chosenNumber <= 30 && chosenNumber >= 25) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt; 
+                                        system("pause");
+                                    }
+                                }
+
+                                // winning for row 10
+                                 if (chosenRow == 10) {
+                                    if (chosenNumber <= 33 && chosenNumber >= 28) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt; 
+                                        system("pause");
+                                    }
+                                }
+
+                                 // winning for row 11
+                                 if (chosenRow == 11) {
+                                    if (chosenNumber <= 36 && chosenNumber >= 31) {
+                                        std::cout << "YOU WON $" << betAmt * 5;
+                                        chips += betAmt * 5;
+                                        system("pause");
+                                    } else {
+                                        std::cout << "YOU LOST $" << betAmt;
+                                        chips-= betAmt; 
+                                        system("pause");
+                                    }
+                                }
+                            }
+
+                            if (betChoice == 8) {
+                                int num1 = 0;
+                                int num2 = 0;
+                                int num3 = 0;
+                                int num4 = 0;
+
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "E.X. 1 2 4 5 / 5 6 8 9. Enter In Accending Order\n";
+                                std::cout << "Please Enter The 4 Numbers That You Want To Bet On You Bet On: ";
+                                std::cin >> num1 >> num2 >> num3 >> num4;
+
+                                // ERROR CHECKING
+                                while (!(num2 == num1 + 1 && num3 == num1 + 3 && num4 == num1 + 4)) {
+                                    std::cout << "Not A Valid Corner! Please Re-enter: ";
+                                    std::cin >> num1 >> num2 >> num3 >> num4;
+                                }
+
+                                if (chosenNumber == num1 || chosenNumber == num2 || chosenNumber == num3 || chosenNumber == num4) {
+                                    std::cout << "YOU WIN $" << betAmt * 8;
+                                    chips += betAmt * 8;
+                                    system("pause");
+                                } else {
+                                    std::cout << "YOU LOSE $" << betAmt;
+                                    chips -= betAmt;
+                                    system("pause");
+                                }
+                            }
                         }
                     } while (betAmt != -1);
                 }
