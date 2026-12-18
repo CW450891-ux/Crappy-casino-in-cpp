@@ -1,9 +1,12 @@
 /*===============================
 Programmer:
 
-Assignment:
+Assignment: casino.cpp THIS IS MY FINAL PROJECT
 
 Program Description (I.P.O):
+just a ok ish casino, with blackjack and roulette
+both work and take in bets and gve money if you win
+and takes it away if you lose.
 
 Assumptions:
     -Valid User Input
@@ -360,22 +363,6 @@ int main() {
             int rouletteChoice = 0; // the choice for roulette
 
             do {
-                /* Outside Bets
-
-                    1. Dozen Bet – Pays 2 to 1
-                    2. Odd or Even – Pays 1 to 1
-                    3. Red or Black – Pays 1 to 1
-                    4. High or Low – Pays 1 to 1
-                    5. Column Bet on 12 Numbers – Pays 2 to 1
-
-                    Inside Bets
-
-                    6. Top Line Bet on 5 Numbers (0, 00, 1, 2, 3) – Pays 6 to 1
-                    7. Six Line Bet on Six Numbers – Pays 5 to 1
-                    8. Corner Bet on Four Numbers – Pays 8 to 1
-                    9. Street Bet on Three Numbers – Pays 11 to 1
-                    10. Split Bet on Two Numbers – Pays 17 to 1
-                    11. Straight Bet on One Number – Pays 35 to 1*/
                 system("cls");
                 int betChoice = 0; // the users input for how they want to bet
                 int chosenNumber  =  0; // the number for the roulette wheel
@@ -448,6 +435,7 @@ int main() {
                             if (betChoice == 1) {
                                 int twelveChoice = 0; // what twelve number they choose
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -486,6 +474,7 @@ int main() {
                             if (betChoice == 2) {
                                 int oddEven = 0; // what twelve number they choose
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -520,6 +509,7 @@ int main() {
                             if (betChoice == 3) {
                                 int color = 0;
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -604,6 +594,7 @@ int main() {
                             if (betChoice == 4) {
                                 int highLow = 0;
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -621,6 +612,7 @@ int main() {
                                     std::cin >> highLow;
                                 }
 
+                                // win loss logic
                                 if (highLow == 1) {
                                     if (chosenNumber > 18) {
                                         std::cout << "YOU WIN $" << betAmt;
@@ -648,6 +640,7 @@ int main() {
                             if (betChoice == 5) {
                                 int column = 0;
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -666,6 +659,7 @@ int main() {
                                     std::cin >> column;
                                 }
 
+                                // win loss logic
                                 if (column == 1) {
                                     switch (chosenNumber) {
                                     case 3:
@@ -741,13 +735,16 @@ int main() {
                                 }
                             }
 
+                            // Top Line Bet on 5 Numbers
                             if (betChoice == 6) {
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
                                 SetConsoleTextAttribute(hConsole, 4);
                                 std::cout << "This bet Covers 0, 00, 1, 2, 3\n";
 
+                                // win loss logic
                                 switch (chosenNumber) {
                                 case 0:
                                 case 37: // This covers as 00
@@ -766,9 +763,11 @@ int main() {
                                 }
                             }
 
+                            //  Six Line Bet on Six Numbers
                             if (betChoice == 7) {
                                 int chosenRow = 0; // the rows the user chooses to bet on
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -941,12 +940,14 @@ int main() {
                                 }
                             }
 
+                            // Corner Bet on Four Numbers
                             if (betChoice == 8) {
                                 int num1 = 0;
                                 int num2 = 0;
                                 int num3 = 0;
                                 int num4 = 0;
 
+                                // input an printing the table
                                 system("cls");
                                 SetConsoleTextAttribute(hConsole, 15);
                                 printBoard();
@@ -962,9 +963,111 @@ int main() {
                                     std::cin >> num1 >> num2 >> num3 >> num4;
                                 }
 
+                                // win loss logic
                                 if (chosenNumber == num1 || chosenNumber == num2 || chosenNumber == num3 || chosenNumber == num4) {
                                     std::cout << "YOU WIN $" << betAmt * 8;
                                     chips += betAmt * 8;
+                                    system("pause");
+                                } else {
+                                    std::cout << "YOU LOSE $" << betAmt;
+                                    chips -= betAmt;
+                                    system("pause");
+                                }
+                            }
+
+                            // Street Bet on Three Numbers
+                            if (betChoice == 9) {
+                                int row = 0;
+
+                                // input an printing the table
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Please Choose A Row To Bet On\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "What Is The Lowest Number Of The Row You Want To Bet On: ";
+                                std::cin >> row;
+
+                                while (row < 1 || row > 34 || (row - 1) % 3 != 0) {
+                                    std::cout << "INVALID INPUT! Please Re-enter: ";
+                                    std::cin >> row;
+                                }
+
+                                // win loss logic
+                               if (chosenNumber == row || chosenNumber == row + 1 || chosenNumber == row + 2) {
+                                std::cout << "YOU WIN $" << betAmt * 11;
+                                chips += betAmt * 11;
+                                system("pause");
+                               } else {
+                                std::cout << "YOU LOSE $" << betAmt;
+                                chips -= betAmt;
+                                system("pause");
+                               }
+                            }
+
+                            // Split Bet on Two Numbers
+                            if (betChoice == 10){
+                                int num1 = 0;
+                                int num2 = 0;
+
+                                // input an printing the table
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Enter 2 Nums That Are Side By Side Or Touching Verticly\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Enter Your 2 Touching Numbers: ";
+                                std::cin >> num1 >> num2;
+
+                                //ERROR CHECKING
+                                while (!(num2 == num1 + 1 || num2 == num1 + 3) || num1 < 1 || num2 > 36) {
+                                    std::cout << "INVALID INPUT! Please Re-enter: ";
+                                    std::cin >> num1 >> num2;
+                                }
+
+                                // win loss logic
+                                if (chosenNumber == num1 || chosenNumber == num2) {
+                                    std::cout << "YOU WIN $" << betAmt * 17;
+                                    chips += betAmt * 17;
+                                    system("pause");
+                                } else {
+                                    std::cout << "YOU LOSE $" << betAmt;
+                                    chips -= betAmt;
+                                    system("pause");
+                                }
+                            }
+
+                            // Straight Bet on One Number
+                            if (betChoice == 11) {
+                                int num1 = 0;
+    
+                                // input an printing the table
+                                system("cls");
+                                SetConsoleTextAttribute(hConsole, 15);
+                                printBoard();
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Enter any valid Number\n";
+                                SetConsoleTextAttribute(hConsole, 15);
+                                std::cout <<   "===========================================================\n";
+                                SetConsoleTextAttribute(hConsole, 4);
+                                std::cout << "Enter Your Number (37 as 00): ";
+                                std::cin >> num1;
+
+                                while (num1 > 36 || num1 < 1){
+                                    std::cout << "INVALID INPUT! Please Re-enter: ";
+                                    std::cin >> num1;
+                                }
+
+                                // win loss logics
+                                if (num1 == chosenNumber) {
+                                    std::cout << "YOU WIN $" << betAmt * 35;
+                                    chips += betAmt * 35;
                                     system("pause");
                                 } else {
                                     std::cout << "YOU LOSE $" << betAmt;
